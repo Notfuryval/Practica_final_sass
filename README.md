@@ -52,4 +52,4 @@ npm run build    # genera la carpeta docs
 
 ## 5. Enlaces de interés
 
-[Página desplegada en GitHub Pages](https://github.com/Notfuryval/Pr-ctica_Final_Sass.git)
+[Página desplegada en GitHub Pages](https://notfuryval.github.io/Practica_final_sass/)
