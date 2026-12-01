@@ -1,9 +1,15 @@
-# P3.1 Maquetación con Vite y SASS
+# Práctica 3.1: Maquetación Responsive con SASS y Vite
 
-> S2DAW Diseño de Interfaces
-> Autor: José Montoro Rojas
+## Autor
 
-## 1. Descripción
+José Montoro Rojas
+
+## Práctica y asignatura
+
+- **Práctica:** P3.1 Maquetación Responsive con SASS y Vite
+- **Asignatura:** Diseño de Interfaces (DIW), S2DAW
+
+## Descripción
 
 Web responsive de **Sucker's Shadows**, un concepto de RPG de combate (souls-like). Tiene dos páginas:
 
@@ -12,7 +18,7 @@ Web responsive de **Sucker's Shadows**, un concepto de RPG de combate (souls-lik
 
 Está maquetada con HTML semántico y SASS (variables, mixins, mapas, anidamiento y media queries) y compilada con Vite.
 
-## 2. Estructura
+### Estructura del proyecto
 
 ```
 src/
@@ -34,15 +40,7 @@ src/
 docs/                    # web compilada que sirve GitHub Pages
 ```
 
-## 3. Puesta en marcha
-
-```bash
-npm install      # instala las dependencias
-npm run dev      # servidor de desarrollo
-npm run build    # genera la carpeta docs
-```
-
-## 4. Diseño responsive
+### Diseño responsive
 
 | Breakpoint | Ancho                |
 | ---------- | -------------------- |
@@ -50,6 +48,28 @@ npm run build    # genera la carpeta docs
 | `medium`   | de 600px a 1199px    |
 | `large`    | a partir de 1200px   |
 
-## 5. Enlaces de interés
+## Instrucciones de ejecución
 
-[Página desplegada en GitHub Pages](https://notfuryval.github.io/Practica_final_sass/)
+Necesitas [Node.js](https://nodejs.org/) 20.19 o superior (en la rama 22, 22.12 o superior). Desde la raíz del proyecto:
+
+```bash
+npm install  
+npm run dev     
+```
+
+Abre la dirección que muestra la terminal (normalmente http://localhost:5173/).
+
+Para generar y probar la versión de producción:
+
+```bash
+npm run build    
+npm run preview 
+```
+
+> No abras los `index.html` con doble clic: el navegador bloquea los archivos locales y la página se ve sin estilos.
+
+## Enlaces
+
+- **Código fuente en GitHub:** https://github.com/Notfuryval/Practica_final_sass
+- **Página desplegada en GitHub Pages:** https://notfuryval.github.io/Practica_final_sass/
+- **Prototipo en Figma:** https://www.figma.com/design/p2fQ3mszZrOp7vHagPnTB4/Sucker-s-shadows?node-id=47-1160&t=I4I8eTUZnlow8xeZ-1
