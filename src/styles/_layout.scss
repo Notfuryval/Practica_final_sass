@@ -1,0 +1,63 @@
+// Estilos generales que afectan a toda la web
+@use "globals" as *;
+
+// Base de 16px: es lo que "mide" 1rem
+html {
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+// Truco clásico: con border-box, el padding y el borde no agrandan
+// los elementos. Si pones width: 100%, mide 100% de verdad.
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+// Estilo base de la página
+body {
+  margin: 0; // fuera el margen que trae el navegador
+  font-family: $font-family-body;
+  font-size: $font-size-16;
+  line-height: 1.5; // más aire entre líneas
+  background-color: $color-bg-page;
+  color: $color-text-primary;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-family-heading;
+}
+
+h1 {
+  font-size: $font-size-32;
+  margin: 0 0 $space-12;
+}
+
+// Para que ninguna imagen se salga de su caja
+img {
+  max-width: 100%;
+}
+
+// La caja que centra el contenido y le pone un ancho máximo
+.container {
+  max-width: $container-max-width;
+  margin: 0 auto; // "auto" a los lados = centrada
+  padding: 0 $gutter-desktop;
+
+  // En móvil, márgenes más pequeños
+  @include respond-to("small") {
+    padding: 0 $gutter-mobile;
+  }
+}
+
+// Contorno visible cuando navegas con la tecla Tab.
+// (focus-visible no sale cuando haces clic, solo con teclado)
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid $color-focus-ring;
+  outline-offset: 2px;
+}

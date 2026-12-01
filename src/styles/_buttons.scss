@@ -1,0 +1,51 @@
+// Botones. En el HTML se usan así: class="btn btn--primary"
+@use "globals" as *;
+
+.btn {
+  // Estilo base que viene del mixin
+  @include button($color-action-primary, $color-text-on-accent);
+  display: inline-block; // solo ocupa lo que mide su texto
+  text-align: center;
+  text-decoration: none; // para que los enlaces con clase btn no se subrayen
+  font: inherit; // los <button> no heredan la fuente solos, así sí
+  font-weight: 700;
+  transition: background-color $transition-speed, color $transition-speed; // cambio de color suave
+
+  // Botón rosa: al pasar el ratón se oscurece
+  &--primary:hover {
+    background-color: $color-action-hover;
+    color: $color-text-primary;
+  }
+
+  // Botón negro con borde (el de "Volver al juego")
+  &--dark {
+    background: $color-neutral-1000;
+    color: $color-text-primary;
+    border: $border-control;
+
+    &:hover {
+      border-color: $color-action-primary;
+    }
+  }
+
+  // Botón a todo el ancho (el de "Crear cuenta")
+  &--block {
+    display: block;
+    width: 100%;
+  }
+
+  // Botón desactivado
+  &:disabled {
+    background: $color-action-disabled;
+    color: $color-text-disabled;
+    cursor: not-allowed;
+  }
+
+  // En móvil los botones rosas ocupan todo el ancho, como en Figma
+  @include respond-to("small") {
+    &--primary {
+      display: block;
+      width: 100%;
+    }
+  }
+}

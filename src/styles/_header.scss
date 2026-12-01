@@ -1,0 +1,91 @@
+// Cabecera: logo, menú y botón hamburguesa.
+// Los nombres siguen el estilo BEM: bloque__elemento--variante
+@use "globals" as *;
+
+.site-header {
+  border-bottom: $border-subtle;
+
+  // Logo a un lado y menú al otro
+  &__inner {
+    display: flex;
+    align-items: center; // centrados en vertical
+    justify-content: space-between; // uno en cada extremo
+    padding-block: $space-16;
+    position: relative; // el menú desplegable de móvil se colocará respecto a esto
+  }
+
+  &__logo {
+    font-family: $font-family-heading;
+    font-weight: 700;
+    color: $color-text-primary;
+    text-decoration: none; // sin subrayado
+  }
+}
+
+// ---------- Menú ----------
+.site-nav {
+  // Los enlaces en fila y sin viñetas
+  ul {
+    display: flex;
+    gap: $space-24;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: $color-text-secondary;
+    text-decoration: none;
+
+    // El & es "yo mismo": esto sería "a:hover"
+    &:hover {
+      color: $color-action-primary;
+    }
+  }
+
+  // En móvil el menú se esconde y sale como desplegable bajo la cabecera
+  @include respond-to("small") {
+    display: none;
+    position: absolute;
+    top: 100%; // justo debajo de la cabecera
+    left: 0;
+    right: 0;
+    z-index: 10; // por encima del contenido
+    background: $color-bg-surface;
+    border-bottom: $border-subtle;
+
+    // Enlaces uno debajo de otro
+    ul {
+      flex-direction: column;
+      padding: $space-16;
+    }
+
+    // El JS añade esta clase cuando pulsas la hamburguesa
+    &.is-open {
+      display: block;
+    }
+  }
+}
+
+// ---------- Botón hamburguesa (las tres rayitas) ----------
+.nav-toggle {
+  display: none; // en ordenador no se ve
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: $space-8;
+
+  // Cada span es una raya
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: $color-text-primary;
+    margin: 5px 0;
+  }
+
+  // Solo aparece en móvil
+  @include respond-to("small") {
+    display: block;
+  }
+}

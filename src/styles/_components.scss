@@ -1,0 +1,208 @@
+// Componentes reutilizables: piezas pequeñas que se usan en las secciones
+// y en el formulario (textos, chips, tarjetas, campos, casillas y popup).
+// La cabecera, el pie y los botones tienen su propio parcial (Anexo III).
+@use "globals" as *;
+
+// ---------- Textos que se repiten ----------
+// La etiquetita en mayúsculas sobre un título ("GÉNERO", "HISTORIA"...)
+.eyebrow {
+  text-transform: uppercase;
+  font-size: $font-size-14;
+  letter-spacing: 0.04em; // separa un pelín las letras
+  color: $color-text-secondary;
+  margin: 0 0 $space-8;
+}
+
+// Texto pequeño de apoyo: notas, pies de foto, ayudas
+.note {
+  font-size: $font-size-14;
+  color: $color-text-secondary;
+}
+
+.text-secondary {
+  color: $color-text-secondary;
+}
+
+.section__title {
+  font-size: $font-size-32;
+  margin: 0 0 $space-16;
+}
+
+// ---------- Chips ----------
+// Las "pastillas" de plataformas (PC, PS5, Xbox)
+.chips {
+  display: flex;
+  flex-wrap: wrap; // si no caben, bajan a la línea siguiente
+  gap: $space-8;
+  list-style: none;
+  padding: 0;
+
+  li {
+    border: $border-control;
+    border-radius: $radius-4;
+    padding: $space-8 $space-12;
+    font-weight: 700;
+  }
+}
+
+// ---------- Tarjetas con borde ----------
+.card {
+  border: $border-control;
+  padding: $space-24;
+  margin-block: $space-16;
+
+  h3 {
+    margin: 0 0 $space-12;
+  }
+
+  // La rayita decorativa bajo el título
+  &__rule {
+    width: 3rem;
+    border: 0;
+    border-top: 2px solid $color-border-control;
+    margin: $space-16 0;
+  }
+}
+
+// ---------- Un campo: etiqueta + input + nota ----------
+.field {
+  margin-bottom: $space-16;
+
+  label {
+    display: block; // en su propia línea
+    font-weight: 700;
+    margin-bottom: $space-8;
+  }
+
+  input {
+    width: 100%;
+    padding: $space-12;
+    background: $color-bg-surface;
+    color: $color-text-primary;
+    border: $border-control;
+    border-radius: $radius-4;
+    font: inherit;
+
+    // El texto de ejemplo, más apagado
+    &::placeholder {
+      color: $color-text-disabled;
+    }
+  }
+
+  .note {
+    margin: $space-8 0 0;
+  }
+
+  // Cuando hay error, el JS añade "field--error" y todo se pone rojo:
+  // la etiqueta, la nota y el borde del input
+  &--error {
+    label,
+    .note {
+      color: $color-status-error;
+    }
+
+    input {
+      border-color: $color-status-error;
+    }
+  }
+}
+
+// ---------- Casilla con su texto ----------
+.check {
+  display: flex; // casilla y texto en la misma línea
+  align-items: flex-start; // casilla pegada a la primera línea del texto
+  gap: $space-16;
+  margin-block: $space-16;
+  cursor: pointer;
+
+  input {
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: $color-action-primary; // color de la casilla al marcarla
+    flex-shrink: 0; // para que no se aplaste si el texto es largo
+  }
+
+  // Si falta aceptar los términos: texto y casilla en rojo
+  &.field--error {
+    color: $color-status-error;
+
+    input {
+      outline: 2px solid $color-status-error;
+    }
+  }
+}
+
+// ---------- Popup ----------
+// Usa la etiqueta <dialog>, así que el navegador ya lo centra
+// y oscurece el fondo; nosotros solo lo decoramos.
+.modal {
+  padding: 0; // el espacio lo ponemos en __box
+  border: $border-control;
+  border-radius: $radius-4;
+  background: $color-bg-surface;
+  color: $color-text-primary;
+  // Ocupa el 90% de la pantalla, pero nunca más de 28rem (unos 450px)
+  width: min(90vw, 28rem);
+
+  // La capa oscura de detrás del popup
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  // El contenido, con su espacio alrededor
+  &__box {
+    padding: $space-24;
+  }
+
+  &__title {
+    margin: 0 0 $space-12;
+    font-size: $font-size-20;
+  }
+
+  &__text {
+    margin: 0 0 $space-16;
+    color: $color-text-secondary;
+  }
+
+  // La lista de errores, en rojo
+  &__list {
+    margin: 0 0 $space-24;
+    padding-left: $space-20;
+    color: $color-status-error;
+
+    li {
+      margin-bottom: $space-8;
+    }
+  }
+
+  // El JS le pone data-type="error" o "success" al popup,
+  // y con eso cambiamos los colores según el caso
+  &[data-type="error"] {
+    border-color: $color-status-error;
+
+    .modal__title {
+      color: $color-status-error;
+    }
+  }
+
+  &[data-type="success"] .modal__title {
+    color: $color-action-primary;
+  }
+
+  // Cuando está abierto, entra con una animación suave
+  &[open] {
+    animation: modal-in $transition-speed ease-out;
+  }
+}
+
+// La animación: sube 8px mientras aparece
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,45 @@
+@use "sass:map"; // necesario para leer datos del mapa de abajo
+@use "variables" as *; // para poder usar las variables aquí dentro
+
+// Este mapa es una lista de "nombre: condiciones".
+// Define a partir de qué ancho de pantalla cuenta como móvil, tablet o PC.
+$breakpoints: (
+  "small": (max-width: 599px),                      // móvil
+  "medium": (min-width: 600px, max-width: 1199px),  // tablet
+  "large": (min-width: 1200px),                     // ordenador
+);
+
+// Para escribir estilos solo en cierto tamaño de pantalla:
+//   @include respond-to("small") { ... }
+// Por dentro construye la media query a partir del mapa.
+@mixin respond-to($name) {
+  // Busca el nombre en el mapa
+  $q: map.get($breakpoints, $name);
+
+  @if $q {
+    // Empieza en "screen" y va añadiendo cada condición con "and":
+    // "screen and (min-width: 600px) and (max-width: 1199px)"
+    $query: "screen";
+    @each $prop, $val in $q {
+      $query: "#{$query} and (#{$prop}: #{$val})";
+    }
+    // @content es lo que escribas dentro del @include
+    @media #{$query} {
+      @content;
+    }
+  } @else {
+    // Si te equivocas de nombre, te avisa en la terminal
+    @error "Breakpoint `#{$name}` no definido en $breakpoints.";
+  }
+}
+
+// Estilo base de un botón. Le pasas el color de fondo y el del texto:
+//   @include button($color-action-primary, $color-text-on-accent);
+@mixin button($bg, $color) {
+  background-color: $bg;
+  color: $color;
+  padding: $space-12 $space-24; // 12px arriba y abajo, 24px a los lados
+  border: 0;
+  border-radius: $radius-4;
+  cursor: pointer; // la manita al pasar por encima
+}

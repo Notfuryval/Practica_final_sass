@@ -1,0 +1,7 @@
+@use "globals" as *;
+@use "layout";   // base de la web y el contenedor
+@use "header";   // cabecera y menú
+@use "footer";   // pie de página
+@use "buttons";  // botones
+@use "components"; // piezas reutilizables
+@use "sections"; // secciones de las páginas

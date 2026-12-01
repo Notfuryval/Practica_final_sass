@@ -1,0 +1,70 @@
+/* Primitivos · color */
+$color-blue-300: #a7b5d9;
+$color-blue-500: #6f7fb7;
+$color-blue-800: #24304a;
+$color-neutral-50: #f0f4fb;
+$color-neutral-300: #b7c3d9;
+$color-neutral-500: #8c98ad;
+$color-neutral-700: #354057;
+$color-neutral-900: #1e1e1e;
+$color-neutral-950: #101217;
+$color-neutral-1000: #000000;
+$color-pink-200: #ffb1ca;
+$color-pink-300: #f1a6c8;
+$color-pink-700: #b51b71;
+$color-red-400: #ff5a5f;
+
+/* Primitivos · espacio y radio */
+$space-0: 0rem;
+$space-4: 0.25rem;
+$space-8: 0.5rem;
+$space-12: 0.75rem;
+$space-16: 1rem;
+$space-20: 1.25rem;
+$space-24: 1.5rem;
+$space-40: 2.5rem;
+
+$radius-0: 0rem;
+$radius-2: 0.125rem;
+$radius-4: 0.25rem;
+
+/* Primitivos · tipografía */
+$font-size-14: 0.875rem;
+$font-size-16: 1rem;
+$font-size-20: 1.25rem;
+$font-size-32: 2rem;
+$font-size-48: 3rem;
+
+$font-family-body: "Lato", sans-serif;
+$font-family-heading: "Open Sans", sans-serif;
+
+/* Semánticos */
+$color-action-primary: $color-pink-300;
+$color-action-hover: $color-pink-700;
+$color-action-disabled: $color-neutral-700;
+
+$color-bg-page: $color-neutral-900;
+$color-bg-surface: $color-neutral-900;
+
+$color-border-control: $color-blue-500;
+$color-border-subtle: $color-blue-800;
+$color-focus-ring: $color-blue-300;
+
+$color-status-error: $color-red-400;
+
+$color-text-primary: $color-neutral-50;
+$color-text-secondary: $color-neutral-300;
+$color-text-disabled: $color-neutral-500;
+$color-text-on-accent: $color-neutral-950;
+
+/* Layout */
+$container-max-width: 1200px;
+$gutter-desktop: $space-24;
+$gutter-mobile: $space-16;
+$faq-max-width: 800px;
+$hero-media-max-tablet: 480px;
+
+/* Valores que se repiten */
+$border-subtle: 1px solid $color-border-subtle; // líneas separadoras
+$border-control: 1px solid $color-border-control; // cajas, campos y botones
+$transition-speed: 0.2s; // duración de transiciones y animaciones

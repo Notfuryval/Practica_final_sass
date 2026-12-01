@@ -1,0 +1,137 @@
+// Las secciones de cada página: hero, info, FAQ, CTA final y registro
+@use "globals" as *;
+
+// ---------- Hero: lo primero que se ve ----------
+.hero {
+  display: grid;
+  grid-template-columns: 1fr; // en móvil, una sola columna
+  gap: $space-24;
+  padding-block: $space-40;
+
+  // El subtítulo grande ("Diez años en coma...")
+  &__lead {
+    font-family: $font-family-heading;
+    font-size: $font-size-20;
+    font-weight: 700;
+  }
+
+  // La figure trae un margen por defecto que no queremos
+  &__media {
+    margin: 0;
+
+    // En tablet limitamos la imagen para que no salga enorme
+    @include respond-to("medium") {
+      max-width: $hero-media-max-tablet;
+      margin-inline: auto; // centrada
+    }
+
+    img {
+      width: 100%;
+      display: block; // evita un huequito raro debajo de la imagen
+    }
+  }
+
+  // En ordenador: texto e imagen, uno al lado del otro
+  @include respond-to("large") {
+    grid-template-columns: repeat(2, 1fr); // dos columnas iguales
+    align-items: center;
+    gap: $space-40;
+
+    h1 {
+      font-size: $font-size-48; // título más grande
+    }
+  }
+}
+
+// ---------- Info: género y plataformas ----------
+.info {
+  display: grid;
+  gap: $space-24;
+  padding-block: $space-24;
+  border-top: $border-subtle;
+
+  // En ordenador, una al lado de la otra
+  @include respond-to("large") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// ---------- Cada bloque de contenido, con su línea arriba ----------
+.section {
+  padding-block: $space-40;
+  border-top: $border-subtle;
+}
+
+// Preguntas frecuentes
+.faq {
+  &__item {
+    padding-block: $space-16;
+    border-bottom: $border-subtle;
+  }
+
+  // dt es la pregunta y dd la respuesta
+  dt {
+    font-weight: 700;
+    margin-bottom: $space-8;
+  }
+
+  dd {
+    margin: 0; // por defecto trae una sangría
+    color: $color-text-secondary;
+  }
+
+  // En ordenador la limitamos para que las líneas no queden kilométricas
+  @include respond-to("large") {
+    max-width: $faq-max-width;
+  }
+}
+
+// Bloque final con el botón
+.cta {
+  padding-block: $space-40;
+  border-top: $border-subtle;
+
+  &__text h2 {
+    font-size: $font-size-20;
+    margin: 0 0 $space-8;
+  }
+
+  &__text p {
+    margin: 0 0 $space-16;
+  }
+
+  //texto a la izquierda y botón a la derecha (PC)
+  @include respond-to("large") {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-24;
+
+    &__text p {
+      margin: 0;
+    }
+  }
+}
+
+// Página de registro
+.signup {
+  display: grid;
+  gap: $space-40;
+  padding-block: $space-24;
+
+  // Que el botón "Volver" no se estire, que se quede a la izquierda
+  > .btn {
+    justify-self: start;
+  }
+
+  // Formulario a la izquierda (3 partes) y tarjeta del juego a la derecha (2 partes)
+  @include respond-to("large") {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+
+    // El botón "Volver"
+    > .btn {
+      grid-column: 1 / -1; // desde la primera columna hasta la última
+    }
+  }
+}

@@ -1,0 +1,35 @@
+// Pie de página
+@use "globals" as *;
+
+.site-footer {
+  border-top: $border-subtle;
+  padding-block: $space-24;
+  color: $color-text-secondary;
+
+  // Quitamos el margen que traen los párrafos
+  p {
+    margin: 0;
+  }
+
+  // El nombre del juego, en negrita y más claro
+  &__title {
+    font-family: $font-family-heading;
+    font-weight: 700;
+    color: $color-text-primary;
+    margin: 0 0 $space-8; // algo de espacio debajo (en móvil va apilado)
+  }
+
+  // En ordenador: título a la izquierda y texto a la derecha, misma línea
+  @include respond-to("large") {
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $space-24;
+    }
+
+    &__title {
+      margin: 0; // ya no hace falta el espacio de abajo
+    }
+  }
+} 
